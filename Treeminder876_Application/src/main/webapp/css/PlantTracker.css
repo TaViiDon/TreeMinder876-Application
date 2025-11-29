@@ -1,0 +1,435 @@
+@charset "UTF-8";
+
+/* Reset body margin and padding */
+body {
+    margin: 0;
+    padding: 0;
+    background: #f8f9fa;
+    font-family: Arial, sans-serif;
+    overflow: hidden; /* Prevent body scroll */
+}
+
+/* Main container layout fixes */
+.plant-tracker-container {
+    display: flex;
+    height: 100vh;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    background: #f8f9fa;
+    overflow: hidden;
+}
+
+/* Left Panel Styles - with sizing fixes */
+.left-panel {
+    width: 400px;
+    min-width: 400px;
+    max-width: 400px;
+    background: white;
+    border-right: 2px solid #e9ecef;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 2px 0 10px rgba(0,0,0,0.1);
+    overflow: hidden;
+}
+
+.panel-header {
+    padding: 20px;
+    background: linear-gradient(135deg, #2d8736, #256a2b);
+    color: white;
+}
+
+.panel-header h2 {
+    margin: 0 0 15px 0;
+    font-size: 1.4em;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.panel-header h2 i {
+    color: #ffd700;
+}
+
+.stats-overview {
+    display: flex;
+    gap: 20px;
+}
+
+.stat-item {
+    text-align: center;
+}
+
+.stat-number {
+    display: block;
+    font-size: 1.8em;
+    font-weight: bold;
+    color: #ffd700;
+}
+
+.stat-label {
+    font-size: 0.9em;
+    opacity: 0.9;
+}
+
+/* Filter Section - with width fixes */
+.filter-section {
+    padding: 15px;
+    background: #f8f9fa;
+    border-bottom: 1px solid #e9ecef;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.search-box {
+    position: relative;
+    width: 100%;
+}
+
+.search-box input {
+    width: 100%;
+    padding: 10px 35px 10px 15px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    font-size: 14px;
+    box-sizing: border-box;
+}
+
+.search-box i {
+    position: absolute;
+    right: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #666;
+}
+
+.filter-section select {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    font-size: 14px;
+    background: white;
+    box-sizing: border-box;
+}
+
+/* Trees List - with proper scrolling */
+.trees-list {
+    flex: 1;
+    overflow-y: auto;
+    padding: 10px;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+.tree-item {
+    background: white;
+    border: 1px solid #e9ecef;
+    border-radius: 10px;
+    padding: 15px;
+    margin-bottom: 10px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.tree-item:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    border-color: #2d8736;
+}
+
+.tree-item.active {
+    border-color: #2d8736;
+    background: #f0f9f0;
+}
+
+.tree-image {
+    width: 60px;
+    height: 60px;
+    border-radius: 8px;
+    object-fit: cover;
+    border: 2px solid #e9ecef;
+}
+
+.tree-info {
+    flex: 1;
+}
+
+.tree-name {
+    font-weight: bold;
+    color: #2d8736;
+    margin-bottom: 5px;
+    font-size: 1.1em;
+}
+
+.tree-species {
+    color: #666;
+    font-size: 0.9em;
+    margin-bottom: 3px;
+}
+
+.tree-custodian {
+    color: #888;
+    font-size: 0.8em;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.tree-custodian i {
+    color: #2d8736;
+}
+
+.loading {
+    text-align: center;
+    padding: 40px;
+    color: #666;
+    font-style: italic;
+}
+
+/* Right Panel - Map with full height */
+.right-panel {
+    flex: 1;
+    position: relative;
+    height: 100%;
+    min-width: 0; /* Allows flex item to shrink below content size */
+}
+
+#map {
+    /*height: 100%;*/
+    
+    height: 100%;
+    width: 100%;
+}
+
+/* Tree Details Modal */
+.modal {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.5);
+    z-index: 1000;
+    align-items: center;
+    justify-content: center;
+}
+
+.modal-content {
+    background: white;
+    border-radius: 12px;
+    width: 90%;
+    max-width: 600px;
+    max-height: 90vh;
+    overflow-y: auto;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+}
+
+.modal-header {
+    background: linear-gradient(135deg, #2d8736, #256a2b);
+    color: white;
+    padding: 20px;
+    display: flex;
+    justify-content: space-between; /* Fixed: was "between" */
+    align-items: center;
+    border-radius: 12px 12px 0 0;
+}
+
+.modal-header h3 {
+    margin: 0;
+    flex: 1;
+}
+
+.close {
+    font-size: 24px;
+    cursor: pointer;
+    color: white;
+}
+
+.modal-body {
+    padding: 20px;
+}
+
+.tree-image-section {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.tree-image-section img {
+    max-width: 100%;
+    max-height: 300px;
+    border-radius: 8px;
+    border: 3px solid #e9ecef;
+}
+
+.tree-info-section h4 {
+    color: #2d8736;
+    margin-bottom: 15px;
+    font-size: 1.3em;
+}
+
+.info-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.info-item {
+    display: flex;
+    flex-direction: column;
+}
+
+.info-item label {
+    font-weight: bold;
+    color: #666;
+    font-size: 0.9em;
+    margin-bottom: 3px;
+}
+
+.custodian-section {
+    border-top: 1px solid #e9ecef;
+    padding-top: 15px;
+}
+
+.custodian-section h5 {
+    color: #2d8736;
+    margin-bottom: 10px;
+}
+
+.custodian-info {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.custodian-avatar {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid #2d8736;
+}
+
+.custodian-details div:first-child {
+    font-weight: bold;
+    color: #333;
+}
+
+.custodian-details div:last-child {
+    color: #666;
+    font-size: 0.9em;
+}
+
+/* Footer */
+.admin-supplier-footer {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: #2d8736;
+    color: white;
+    text-align: center;
+    padding: 10px;
+    z-index: 100;
+}
+
+.footer-content {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.footer-content p {
+    margin: 0;
+    font-size: 0.9em;
+}
+
+/* Custom Map Markers */
+.custom-marker {
+    background: #2d8736;
+    border: 3px solid white;
+    border-radius: 50%;
+    width: 20px;
+    height: 20px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.3);
+}
+
+.custom-marker:hover {
+    background: #256a2b;
+    transform: scale(1.2);
+}
+
+.tree-image-container {
+    width: 60px;
+    height: 60px;
+    border-radius: 8px;
+    background-color: #f5f5f5;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    flex-shrink: 0;
+}
+
+.tree-image-container img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.tree-image-container i {
+    color: #27ae60;
+    font-size: 24px;
+}
+
+.custodian-contact div {
+    margin: 5px 0;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.custodian-contact i {
+    width: 16px;
+    color: #666;
+}
+
+.custodian-name {
+    font-weight: bold;
+    margin-bottom: 10px;
+    font-size: 16px;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .plant-tracker-container {
+        flex-direction: column;
+        height: auto;
+    }
+    
+    .left-panel {
+        width: 100%;
+        height: 40vh;
+        min-width: unset;
+        max-width: unset;
+    }
+    
+    .right-panel {
+        height: 60vh;
+    }
+    
+    .info-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .admin-supplier-footer {
+        position: relative;
+    }
+}

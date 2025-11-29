@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Admin–Supplier Dashboard</title>
+    <link rel="stylesheet" href="css/AdminSupplier.css">
+    <link rel="stylesheet" href="css/all.min.css">
+    <link rel="icon" href="images/favicon.ico">
+</head>
+
+<body>
+
+<!-- Logout Confirmation Modal -->
+<div id="logoutModal" class="custom-modal">
+    <div class="modal-content">
+        <div class="modal-header">
+            <i class="fas fa-sign-out-alt modal-icon"></i>
+            <h3>Confirm Logout</h3>
+        </div>
+        <div class="modal-body">
+            <p>Are you sure you want to logout of your account?</p>
+        </div>
+        <div class="modal-footer">
+            <button class="btn btn-secondary" id="cancelLogoutBtn">Cancel</button>
+            <button class="btn btn-primary" id="confirmLogoutBtn">Yes, Logout</button>
+        </div>
+    </div>
+</div>
+
+<!-- Logout Success Modal -->
+<div id="logoutSuccessModal" class="custom-modal">
+    <div class="modal-content">
+        <div class="modal-header">
+            <i class="fas fa-check-circle modal-icon success"></i>
+            <h3>Logout Successful</h3>
+        </div>
+        <div class="modal-body">
+            <p>You have been logged out successfully.</p>
+        </div>
+        <div class="modal-footer">
+            <button class="btn btn-primary" id="closeSuccessBtn">Continue</button>
+        </div>
+    </div>
+</div>
+
+<!-- Header Banner -->
+<header class="admin-header">
+    <div class="header-left">
+        <div class="logo">
+            <h1>WELCOME USER TO</h1>
+            <h2>TREE<span>MINDERS876</span></h2>
+        </div>
+    </div>
+    <div class="header-right">
+        <div class="user-profile">
+            <div class="user-info">
+                <div class="user-name" id="headerUserName">Admin Supplier</div>
+                <div class="user-role">Admin Supplier</div>
+            </div>
+            <div class="user-avatar">
+                <i class="fas fa-user-circle"></i>
+            </div>
+            <div class="dropdown-menu">
+                <a href="#" id="logoutLink"><i class="fas fa-sign-out-alt"></i> Logout</a>
+            </div>
+        </div>
+    </div>
+</header>
+
+<div class="dashboard-container">
+
+    <h2 class="dashboard-title">🌿 Admin–Supplier Dashboard</h2>
+
+    <div class="dashboard-grid">
+
+        <!-- INVENTORY -->
+        <div class="dash-card">
+            <h3>📦 Inventory</h3>
+            <p>Manage stock, cost, quantity, and plant types.</p>
+            <a href="Inventory.html" class="dash-btn">Manage Inventory</a>
+        </div>
+
+        <!-- DELIVERIES -->
+        <div class="dash-card">
+            <h3>🚚 Deliveries</h3>
+            <p>Track deliveries to custodians and planted records.</p>
+            <a href="Delivery.html" class="dash-btn">Track Deliveries</a>
+        </div>
+
+        <!-- REPORTS -->
+        <div class="dash-card">
+            <h3>📊 Reports</h3>
+            <p>View planting and supply analytics.</p>
+            <a href="Reports.html" class="dash-btn">Generate Reports</a>
+        </div>
+
+        <!-- PLANT TRACKER -->
+        <div class="dash-card">
+            <h3>🌱 Plant Tracker</h3>
+            <p>Monitor all plants planted by custodians.</p>
+            <a href="PlantTracker.html" class="dash-btn">Plant Portal</a>
+        </div>
+
+    </div>
+</div>
+
+<!-- Footer -->
+<footer class="admin-supplier-footer">
+    <div class="footer-content">
+        <p><strong>TreeMinder876 © 2025 — Reforest Jamaica</strong></p>
+    </div>
+</footer>
+
+<script>
+    // Logout functionality with professional modals
+    document.getElementById('logoutLink').addEventListener('click', function(e) {
+        e.preventDefault();
+        showLogoutConfirmation();
+    });
+
+    // Logout Confirmation Modal
+    document.getElementById('confirmLogoutBtn').addEventListener('click', function() {
+        hideLogoutConfirmation();
+        // Perform logout
+        performLogout();
+    });
+
+    document.getElementById('cancelLogoutBtn').addEventListener('click', function() {
+        hideLogoutConfirmation();
+    });
+
+    // Success Modal
+    document.getElementById('closeSuccessBtn').addEventListener('click', function() {
+        hideLogoutSuccess();
+    });
+
+    function showLogoutConfirmation() {
+        document.getElementById('logoutModal').style.display = 'flex';
+    }
+
+    function hideLogoutConfirmation() {
+        document.getElementById('logoutModal').style.display = 'none';
+    }
+
+    function showLogoutSuccess() {
+        document.getElementById('logoutSuccessModal').style.display = 'flex';
+    }
+
+    function hideLogoutSuccess() {
+        document.getElementById('logoutSuccessModal').style.display = 'none';
+    }
+
+    function performLogout() {
+        // Show success message first
+        showLogoutSuccess();
+        
+        // Then redirect after a brief delay
+        setTimeout(function() {
+            window.location.href = 'logout';
+        }, 1500);
+    }
+
+    // Display current user's name if available
+    window.addEventListener('DOMContentLoaded', function() {
+        const userName = sessionStorage.getItem('userName') || 'Admin Supplier';
+        document.getElementById('headerUserName').textContent = userName;
+        
+        // Close modals if clicked outside
+        window.addEventListener('click', function(event) {
+            const logoutModal = document.getElementById('logoutModal');
+            const successModal = document.getElementById('logoutSuccessModal');
+            
+            if (event.target === logoutModal) {
+                hideLogoutConfirmation();
+            }
+            if (event.target === successModal) {
+                hideLogoutSuccess();
+            }
+        });
+    });
+</script>
+
+</body>
+</html>

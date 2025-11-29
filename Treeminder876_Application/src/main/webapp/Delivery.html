@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Deliveries | TreeMinder876</title>
+
+    <!-- Load external CSS -->
+    <link rel="stylesheet" href="css/Delivery.css">
+    <link rel="icon" href="images/favicon.ico">
+</head>
+
+<body>
+
+<div class="container">
+    <h2>🌿 Deliveries Management</h2>
+
+    <h3>Add Delivery</h3>
+
+    <form id="deliveryForm" method="post" action="/TreeMinder876/deliveries">
+        <input type="text" name="plantName" placeholder="Plant Name" required>
+        <input type="number" name="quantity" placeholder="Quantity" required>
+
+        <select name="deliveryType" required>
+            <option value="incoming">Incoming (Supplier)</option>
+            <option value="planted">Planted (Custodian)</option>
+        </select>
+
+        <input type="text" name="deliveredBy" placeholder="Delivered By" required>
+
+        <button type="submit">Add Delivery</button>
+    </form>
+
+    <h3>Recent Deliveries</h3>
+
+    <iframe src="./reports" id="deliveriesFrame"></iframe>
+</div>
+
+<!-- Load external JS -->
+<script src="js/Delivery.js"></script>
+
+</body>
+</html>

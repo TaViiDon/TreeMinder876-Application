@@ -1,0 +1,387 @@
+/* Header Styles */
+.admin-header {
+    background: linear-gradient(135deg, #2d8736, #256a2b);
+    color: white;
+    padding: 15px 30px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+}
+
+.header-left .logo h1 {
+    font-size: 14px;
+    margin: 0;
+    font-weight: normal;
+    opacity: 0.9;
+}
+
+.header-left .logo h2 {
+    font-size: 20px;
+    margin: 0;
+    font-weight: bold;
+}
+
+.header-left .logo h2 span {
+    color: #ffd700;
+}
+
+.header-right {
+    display: flex;
+    align-items: center;
+}
+
+.user-profile {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    cursor: pointer;
+}
+
+.user-info {
+    text-align: right;
+}
+
+.user-name {
+    font-weight: bold;
+    font-size: 14px;
+}
+
+.user-role {
+    font-size: 12px;
+    opacity: 0.8;
+}
+
+.user-avatar {
+    font-size: 24px;
+}
+
+.dropdown-menu {
+    position: absolute;
+    top: 100%;
+    right: 0;
+    background: white;
+    color: #333;
+    border-radius: 5px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    display: none;
+    min-width: 150px;
+    z-index: 1000;
+}
+
+.user-profile:hover .dropdown-menu {
+    display: block;
+}
+
+.dropdown-menu a {
+    display: block;
+    padding: 10px 15px;
+    text-decoration: none;
+    color: #333;
+    border-bottom: 1px solid #eee;
+    transition: background 0.3s;
+}
+
+.dropdown-menu a:hover {
+    background: #f5f5f5;
+}
+
+.dropdown-menu a:last-child {
+    border-bottom: none;
+}
+
+.dropdown-menu a i {
+    margin-right: 8px;
+    width: 16px;
+}
+
+/* Footer Styles */
+.admin-supplier-footer {
+    background: #2d8736;
+    color: white;
+    text-align: center;
+    padding: 20px;
+    margin-top: 50px;
+    border-top: 3px solid #ffd700;
+}
+
+.footer-content {
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
+.footer-content p {
+    margin: 0;
+    font-size: 14px;
+}
+
+/* Existing Dashboard Styles */
+.dashboard-container {
+    max-width: 1100px;
+    margin: 40px auto;
+    text-align: center;
+    padding: 0 20px;
+}
+
+.dashboard-title {
+    font-size: 28px;
+    font-weight: bold;
+    color: #2a7a34;
+    margin-bottom: 30px;
+}
+
+.dashboard-grid {
+    display: flex;
+    justify-content: space-between;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.dash-card {
+    background: #ffffff;
+    border: 2px solid #2d8736;
+    border-radius: 15px;
+    padding: 25px;
+    width: 32%;
+    text-align: center;
+    box-shadow: 0px 4px 10px rgba(0,0,0,0.1);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.dash-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0px 8px 20px rgba(0,0,0,0.15);
+}
+
+.dash-card h3 {
+    color: #2a7a34;
+    margin-bottom: 15px;
+    font-size: 20px;
+}
+
+.dash-card p {
+    font-size: 14px;
+    height: 50px;
+    color: #666;
+    margin-bottom: 20px;
+}
+
+.dash-btn {
+    display: inline-block;
+    margin-top: 15px;
+    background: #2d8736;
+    color: #ffffff;
+    padding: 10px 18px;
+    border-radius: 10px;
+    text-decoration: none;
+    transition: 0.3s ease;
+    font-weight: bold;
+}
+
+.dash-btn:hover {
+    background: #256a2b;
+    text-decoration: none;
+    color: white;
+}
+
+/* Professional Modal Styles */
+.custom-modal {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.6);
+    backdrop-filter: blur(5px);
+    z-index: 10000;
+    align-items: center;
+    justify-content: center;
+    animation: fadeIn 0.3s ease;
+}
+
+.modal-content {
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+    width: 90%;
+    max-width: 400px;
+    overflow: hidden;
+    animation: slideUp 0.3s ease;
+}
+
+.modal-header {
+    background: linear-gradient(135deg, #2d8736, #256a2b);
+    color: white;
+    padding: 20px;
+    text-align: center;
+    position: relative;
+}
+
+.modal-header h3 {
+    margin: 10px 0 0 0;
+    font-size: 1.3em;
+    font-weight: 600;
+}
+
+.modal-icon {
+    font-size: 2.5em;
+    margin-bottom: 10px;
+    display: block;
+}
+
+.modal-icon.success {
+    color: #4CAF50;
+}
+
+.modal-body {
+    padding: 25px;
+    text-align: center;
+}
+
+.modal-body p {
+    margin: 0;
+    font-size: 1.1em;
+    color: #555;
+    line-height: 1.5;
+}
+
+.modal-footer {
+    padding: 20px;
+    display: flex;
+    gap: 12px;
+    justify-content: center;
+    border-top: 1px solid #eee;
+}
+
+/* Button Styles for Modals */
+.btn {
+    padding: 12px 24px;
+    border: none;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    min-width: 100px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.btn-primary {
+    background: linear-gradient(135deg, #2d8736, #256a2b);
+    color: white;
+}
+
+.btn-primary:hover {
+    background: linear-gradient(135deg, #256a2b, #1e5522);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(45, 135, 54, 0.3);
+}
+
+.btn-secondary {
+    background: #6c757d;
+    color: white;
+}
+
+.btn-secondary:hover {
+    background: #5a6268;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(108, 117, 125, 0.3);
+}
+
+/* Animations */
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes slideUp {
+    from { 
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to { 
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .dashboard-grid {
+        flex-direction: column;
+    }
+    
+    .dash-card {
+        width: 100%;
+        margin-bottom: 20px;
+    }
+    
+    .admin-header {
+        padding: 15px 20px;
+        flex-direction: column;
+        gap: 15px;
+        text-align: center;
+    }
+    
+    .header-right {
+        justify-content: center;
+    }
+}
+
+/* Responsive Modal */
+@media (max-width: 480px) {
+    .modal-content {
+        width: 95%;
+        margin: 20px;
+    }
+    
+    .modal-footer {
+        flex-direction: column;
+    }
+    
+    .btn {
+        width: 100%;
+    }
+    
+    .dashboard-title {
+        font-size: 24px;
+    }
+    
+    .dash-card {
+        padding: 20px;
+    }
+    
+    .dash-card h3 {
+        font-size: 18px;
+    }
+}
+
+/* Additional Mobile Optimizations */
+@media (max-width: 360px) {
+    .admin-header {
+        padding: 12px 15px;
+    }
+    
+    .header-left .logo h1 {
+        font-size: 12px;
+    }
+    
+    .header-left .logo h2 {
+        font-size: 18px;
+    }
+    
+    .dashboard-title {
+        font-size: 22px;
+    }
+    
+    .modal-body {
+        padding: 20px;
+    }
+    
+    .modal-body p {
+        font-size: 1em;
+    }
+}

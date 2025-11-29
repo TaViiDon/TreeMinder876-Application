@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Custodian Dashboard - TreeMinder</title>
+    <link rel="stylesheet" href="css/CustodianDashboard.css">
+    <link rel="stylesheet" href="css/all.min.css">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.7.1/dist/leaflet.css" />
+    <link rel="icon" href="images/favicon.ico">
+</head>
+<body>
+    <div class="custodian-container">
+        <!-- Header -->
+        <header class="custodian-header">
+            <div class="header-left">
+                <div class="logo">
+                    <h1>WELCOME USER TO</h1>
+                    <h2>TREE<span>MINDERS876</span></h2>
+                </div>
+            </div>
+            <div class="header-right">
+   			 <div class="user-profile">
+      		  <div class="user-info">
+            <div class="user-name" id="userDisplayName">Loading...</div>
+            <div class="user-role">Custodian</div>
+       		 </div>
+       		 <div class="user-avatar" id="userAvatar">
+            	<!-- Profile picture will be dynamically inserted here -->
+           		 <i class="fas fa-user-circle" id="defaultAvatarIcon"></i>
+       			 </div>
+        			<div class="dropdown-menu">
+         		   <a href="#" id="profileBtn"><i class="fas fa-user"></i> Profile</a>
+           		 <a href="#" id="logoutLink"><i class="fas fa-sign-out-alt"></i> Logout</a>
+        	</div>
+   			 </div>
+			</div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="custodian-main">
+            <!-- Welcome Section -->
+            <div class="welcome-section">
+                <h2>Hello!</h2>
+                <h3 id="userGreeting">Loading...</h3>
+            </div>
+
+            <!-- Stats Section -->
+            <div class="stats-section">
+                <div class="stat-card">
+                    <h3>Plants</h3>
+                    <div class="stat-value" id="totalPlants">0</div>
+                    <div class="stat-label">Planted</div>
+                </div>
+                <div class="stat-card">
+                    <h3>Maintenance</h3>
+                    <div class="stat-value" id="pendingTasks">0</div>
+                    <div class="stat-label">Pending Tasks</div>
+                </div>
+            </div>
+
+            <!-- My Plants Section -->
+            <div class="plants-section">
+                <div class="section-header">
+                    <h3>My Plants</h3>
+                    <button class="btn btn-primary" id="viewAllPlantsBtn">
+                        <i class="fas fa-list"></i> View All
+                    </button>
+                </div>
+                <div class="plants-grid" id="plantsGrid">
+                    <!-- Plants will be loaded here dynamically -->
+                    <div class="loading-placeholder">
+                        <i class="fas fa-spinner fa-spin"></i> Loading plants...
+                    </div>
+                </div>
+            </div>
+
+            <!-- Maintenance Tasks Section -->
+            <div class="maintenance-section">
+                <div class="section-header">
+                    <h3>Maintenance Tasks</h3>
+                    <button class="btn btn-secondary" id="viewAllTasksBtn">
+                        <i class="fas fa-tasks"></i> View All
+                    </button>
+                </div>
+                <div class="tasks-list" id="tasksList">
+                    <!-- Tasks will be loaded here dynamically -->
+                    <div class="loading-placeholder">
+                        <i class="fas fa-spinner fa-spin"></i> Loading tasks...
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- Bottom Navigation -->
+        <nav class="bottom-nav">
+            <button class="nav-btn" id="dashboardBtn">
+                <i class="fas fa-th-large"></i>
+                <span>Dashboard</span>
+            </button>
+            <button class="nav-btn" id="plantsBtn">
+                <i class="fas fa-seedling"></i>
+                <span>Plants</span>
+            </button>
+            <button class="nav-btn primary-nav-btn" id="addPlantBtn">
+                <i class="fas fa-plus"></i>
+                <span>Add Plant</span>
+            </button>
+            <button class="nav-btn" id="maintenanceBtn">
+                <i class="fas fa-tools"></i>
+                <span>Maintenance</span>
+            </button>
+            <button class="nav-btn" id="profileNavBtn">
+                <i class="fas fa-user"></i>
+                <span>Profile</span>
+            </button>
+        </nav>
+
+        <!-- Add Plant Modal -->
+        <div class="modal" id="addPlantModal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3>Add New Plant</h3>
+                    <span class="close" id="closePlantModal">&times;</span>
+                </div>
+                <div class="modal-body">
+                    <form id="addPlantForm" enctype="multipart/form-data">
+                        <div class="form-group">
+                            <label for="plantName">Name of Seedling *</label>
+                            <input type="text" id="plantName" name="name" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="plantSpecies">Species</label>
+                            <input type="text" id="plantSpecies" name="species">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="plantCategory">Category</label>
+                            <select id="plantCategory" name="category">
+                                <option value="">-- Select Category --</option>
+                                <option value="Fruit">Fruit</option>
+                                <option value="Vegetable">Vegetable</option>
+                                <option value="Flower">Flower</option>
+                                <option value="Tree">Tree</option>
+                                <option value="Herb">Herb</option>
+                                <option value="Other">Other</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="plantDescription">Description *</label>
+                            <textarea id="plantDescription" name="description" rows="3" required></textarea>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="plantImage">Attach Image *</label>
+                            <input type="file" id="plantImage" name="image" accept="image/*" required>
+                            <small>Take a photo with your camera (will capture GPS data)</small>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="datePlanted">Date Planted *</label>
+                            <input type="date" id="datePlanted" name="datePlanted" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="seedlingSource">Source of Seedling</label>
+                            <select id="seedlingSource" name="sourceOfSeedling">
+                                <option value="">-- Select Source --</option>
+                                <option value="Nursery">Nursery</option>
+                                <option value="Seed">Seed</option>
+                                <option value="Cutting">Cutting</option>
+                                <option value="Transplant">Transplant</option>
+                                <option value="Other">Other</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-actions">
+                            <button type="button" class="btn btn-secondary" id="cancelPlantBtn">Cancel</button>
+                            <button type="submit" class="btn btn-primary">
+                                <i class="fas fa-seedling"></i> Submit Report
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <!-- Plant Details Modal -->
+        <div class="modal" id="plantDetailsModal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3>Plant Details</h3>
+                    <span class="close" id="closeDetailsModal">&times;</span>
+                </div>
+                <div class="modal-body">
+                    <div class="plant-details">
+                        <div class="plant-image" id="detailPlantImage">
+                            <img id="plantDetailImg" src="" alt="Plant Image">
+                        </div>
+                        <div class="plant-info">
+                            <div class="detail-item">
+                                <label>Name:</label>
+                                <span id="detailName"></span>
+                            </div>
+                            <div class="detail-item">
+                                <label>Species:</label>
+                                <span id="detailSpecies"></span>
+                            </div>
+                            <div class="detail-item">
+                                <label>Category:</label>
+                                <span id="detailCategory"></span>
+                            </div>
+                            <div class="detail-item">
+                                <label>Date Planted:</label>
+                                <span id="detailDatePlanted"></span>
+                            </div>
+                            <div class="detail-item">
+                                <label>Source:</label>
+                                <span id="detailSource"></span>
+                            </div>
+                            <div class="detail-item">
+                                <label>Description:</label>
+                                <span id="detailDescription"></span>
+                            </div>
+                        </div>
+                        <div class="plant-map" id="plantMapContainer">
+                            <h4>Plant Location</h4>
+                            <div id="plantMap"></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button class="btn btn-danger" id="deletePlantBtn">Delete Plant</button>
+                    <button class="btn btn-secondary" id="closeDetailsBtn">Close</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Maintenance Modal -->
+        <div class="modal" id="maintenanceModal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3>Plant Maintenance</h3>
+                    <span class="close" id="closeMaintenanceModal">&times;</span>
+                </div>
+                <div class="modal-body">
+                    <div class="maintenance-tabs">
+                        <button class="tab-btn active" data-tab="createTask">Create Task</button>
+                        <button class="tab-btn" data-tab="viewTasks">View Tasks</button>
+                    </div>
+                    
+                    <!-- Create Task Tab -->
+                    <div class="tab-content active" id="createTaskTab">
+                        <form id="createTaskForm">
+                            <div class="form-group">
+                                <label for="taskPlant">Select Plant</label>
+                                <select id="taskPlant" name="plantId" required>
+                                    <option value="">-- Select Plant --</option>
+                                    <!-- Plants will be loaded here -->
+                                </select>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="taskType">Task Type</label>
+                                <select id="taskType" name="taskType" required>
+                                    <option value="">-- Select Task Type --</option>
+                                    <option value="Watering">Watering</option>
+                                    <option value="Fertilizing">Fertilizing</option>
+                                    <option value="Pruning">Pruning</option>
+                                    <option value="Weeding">Weeding</option>
+                                    <option value="Pest Control">Pest Control</option>
+                                    <option value="Other">Other</option>
+                                </select>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="taskDescription">Description</label>
+                                <textarea id="taskDescription" name="description" rows="3" required></textarea>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="taskDate">Scheduled Date</label>
+                                <input type="date" id="taskDate" name="scheduledDate" required>
+                            </div>
+                            
+                            <div class="form-actions">
+						        <button type="button" class="btn btn-secondary" onclick="custodianDashboard.hideMaintenanceModal()">Cancel</button>
+						        <button type="submit" class="btn btn-primary">Create Task</button>
+    						</div>
+                        </form>
+                    </div>
+                    
+                    <!-- View Tasks Tab -->
+                    <div class="tab-content" id="viewTasksTab">
+                        <div class="tasks-container" id="allTasksList">
+                            <!-- All tasks will be loaded here -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Profile Modal -->
+        <div class="modal" id="profileModal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3>My Profile</h3>
+                    <span class="close" id="closeProfileModal">&times;</span>
+                </div>
+                <div class="modal-body">
+                    <div class="profile-content">
+				    <div class="profile-picture-section">
+				        <div class="current-avatar" id="currentAvatar">
+				            <!-- Profile picture preview will be inserted here -->
+				            <i class="fas fa-user-circle" id="profileDefaultAvatar"></i>
+				        </div>
+				        <input type="file" id="profilePicture" accept="image/*" style="display: none;">
+				        <button class="btn btn-secondary" id="changePictureBtn">
+				            <i class="fas fa-camera"></i> Change Photo
+				        </button>
+				    </div>
+				    
+				    <div class="profile-info">
+				        <div class="detail-item">
+				            <label>First Name:</label>
+				            <span id="profileFirstName"></span>
+				        </div>
+				        <div class="detail-item">
+				            <label>Last Name:</label>
+				            <span id="profileLastName"></span>
+				        </div>
+				        <div class="detail-item">
+				            <label>Username:</label>
+				            <span id="profileUsername"></span>
+				        </div>
+				        <div class="detail-item">
+				            <label>Email:</label>
+				            <span id="profileEmail"></span>
+				        </div>
+				        <div class="detail-item">
+				            <label>Role:</label>
+				            <span id="profileRole">Custodian</span>
+				        </div>
+				    </div>
+				</div>
+                </div>
+                <div class="modal-footer">
+				<button class="btn btn-secondary" id="closeProfileBtn">Close</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="https://unpkg.com/leaflet@1.7.1/dist/leaflet.js"></script>
+    <script src="js/CustodianDashboard.js"></script>
+    
+    <!-- Confirmation Modal -->
+<div class="modal" id="confirmationModal">
+    <div class="modal-content confirmation-modal">
+        <div class="modal-header">
+            <h3 id="confirmationTitle">Confirm Action</h3>
+        </div>
+        <div class="modal-body">
+            <div class="confirmation-icon">
+                <i class="fas fa-exclamation-triangle"></i>
+            </div>
+            <p id="confirmationMessage">Are you sure you want to proceed?</p>
+        </div>
+        <div class="modal-footer">
+            <button class="btn btn-secondary" id="confirmCancelBtn">Cancel</button>
+            <button class="btn btn-danger" id="confirmActionBtn">Confirm</button>
+        </div>
+    </div>
+</div>
+</body>
+</html>

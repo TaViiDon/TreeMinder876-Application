@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Edit Inventory</title>
+    <link rel="stylesheet" href="css/AdminSupplier.css">
+    <link rel="icon" href="images/favicon.ico">
+</head>
+<body>
+
+<div class="dashboard-container">
+    <h2>Edit Inventory Item</h2>
+
+    <form action="inventory-edit" method="POST">
+        <input type="hidden" name="id" value="{{ID_FROM_QUERY}}">
+
+        <input name="plantName" placeholder="Plant Name" value="{{PLANT_NAME}}" required>
+        <input name="plantType" placeholder="Plant Type" value="{{PLANT_TYPE}}" required>
+        <input name="quantity" type="number" value="{{QUANTITY}}" required>
+        <input name="cost" type="number" step="0.01" value="{{COST}}" required>
+
+        <button>Update</button>
+    </form>
+</div>
+
+</body>
+</html>

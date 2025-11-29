@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Inventory</title>
+    <link rel="stylesheet" href="css/AdminSupplier.css">
+    <link rel="icon" href="images/favicon.ico">
+    <script>
+        // Get the context path dynamically
+        function getContextPath() {
+            return window.location.pathname.split('/')[1] || '';
+        }
+        
+        function getFullPath(url) {
+            const contextPath = getContextPath();
+            return contextPath ? '/' + contextPath + '/' + url : '/' + url;
+        }
+    </script>
+</head>
+<body>
+
+<div class="dashboard-container">
+    <h2 class="dashboard-title">📦 Inventory Management</h2>
+
+    <!-- ADD ITEM -->
+    <form id="inventoryForm" method="POST" class="inv-form">
+        <input name="plantName" placeholder="Plant Name" required>
+        <input name="plantType" placeholder="Plant Type" required>
+        <input name="quantity" type="number" placeholder="Quantity" required>
+        <input name="cost" type="number" step="0.01" placeholder="Cost" required>
+        <button type="submit">Add Item</button>
+    </form>
+
+    <!-- Load inventory table from servlet -->
+    <iframe id="inventoryFrame" class="inventory-frame" 
+            style="width:100%; height:500px; border:none;"></iframe>
+</div>
+
+<script>
+    // Set form action and iframe src dynamically
+    document.addEventListener('DOMContentLoaded', function() {
+        const contextPath = getContextPath();
+        const basePath = contextPath ? '/' + contextPath + '/' : '/';
+        
+        document.getElementById('inventoryForm').action = basePath + 'inventory';
+        document.getElementById('inventoryFrame').src = basePath + 'inventory';
+        console.log('Basepath is:', basePath);
+    });
+</script>
+
+</body>
+</html>

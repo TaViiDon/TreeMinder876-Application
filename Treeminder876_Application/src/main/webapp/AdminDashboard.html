@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - TreeMinder</title>
+    <link rel="stylesheet" href="css/AdminDashboard.css">
+    <link rel="stylesheet" href="css/all.min.css">
+    <link rel="icon" href="images/favicon.ico">
+</head>
+<body>
+    <div class="admin-container">
+        <!-- Header -->
+        <header class="admin-header">
+            <div class="header-left">
+                <button class="menu-toggle" id="menuToggle" type="button">
+                    <i class="fas fa-bars"></i>
+                </button>
+                <div class="logo">
+                    <h1>WELCOME USER TO</h1>
+                    <h2>TREE<span>MINDERS876</span></h2>
+                </div>
+            </div>
+            <div class="header-right">
+                <div class="user-profile">
+                    <div class="user-info">
+                        <div class="user-name">Tavoy Gordon</div>
+                        <div class="user-role">Administrator</div>
+                    </div>
+                    <div class="user-avatar">
+                        <i class="fas fa-user-circle"></i>
+                    </div>
+                    <div class="dropdown-menu">
+                        <a href="#"><i class="fas fa-user"></i> Profile</a>
+                        <a href="#" id="logoutLink"><i class="fas fa-sign-out-alt"></i> Logout</a>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="admin-main">
+            <div class="welcome-section">
+                <h2>Hello!</h2>
+                <h3>Tavoy Gordon</h3>
+            </div>
+
+            <div class="stats-section">
+                <div class="stat-card">
+                    <h3>Searches</h3>
+                    <div class="stat-value">350.0</div>
+                    <div class="stat-label">Received</div>
+                </div>
+                <div class="stat-card">
+                    <h3>Seedlings</h3>
+                    <div class="stat-value">361.0</div>
+                    <div class="stat-label">Planted</div>
+                </div>
+            </div>
+
+            <div class="progress-section">
+                <div class="progress-header">
+                    <h3>Overall Progress</h3>
+                    <div class="progress-tabs">
+                        <button class="tab-btn active">Overall</button>
+                        <button class="tab-btn">Individual</button>
+                    </div>
+                </div>
+                <div class="progress-content">
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="width: 75%"></div>
+                    </div>
+                    <div class="progress-stats">
+                        <div class="progress-stat">
+                            <span class="stat-number">350.0</span>
+                            <span class="stat-text">Overall</span>
+                        </div>
+                        <div class="progress-stat">
+                            <span class="stat-number">361.0</span>
+                            <span class="stat-text">Individual</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="user-management-section">
+                <h3>User Management</h3>
+                <div class="user-controls">
+                    <button class="btn btn-primary" id="viewUsersBtn">
+                        <i class="fas fa-users"></i> View All Users
+                    </button>
+                    <button class="btn btn-secondary" id="trackActivityBtn">
+                        <i class="fas fa-chart-line"></i> Track User Activity
+                    </button>
+                    <button class="btn btn-success" id="createUserBtn">
+                        <i class="fas fa-user-plus"></i> Create User
+                    </button>
+                    <button class="btn btn-info" id="analyticsBtn">
+                        <i class="fas fa-chart-bar"></i> Analytics Report
+                    </button>
+                </div>
+                
+                <!-- Users Table Section -->
+                <div class="table-section" id="usersTableSection">
+                    <div class="users-table">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>User ID</th>
+                                    <th>First Name</th>
+                                    <th>Last Name</th>
+                                    <th>Username</th>
+                                    <th>Email</th>
+                                    <th>Role</th>
+                                    <th>Mobile</th>
+                                    <th>Parish</th>
+                                    <th>Nursery</th>
+                                    <th>Created At</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="usersTableBody">
+                                <!-- Users will be loaded here dynamically -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+                
+                <!-- Activity Table Section (Hidden by default) -->
+                <div class="table-section" id="activityTableSection" style="display: none;">
+                    <div class="users-table">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Activity ID</th>
+                                    <th>User ID</th>
+                                    <th>Last Login</th>
+                                    <th>Total Time Spent</th>
+                                    <th>Action</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+                            <tbody id="activityTableBody">
+                                <!-- Activity will be loaded here dynamically -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Analytics Section (Hidden by default) -->
+                <div class="table-section" id="analyticsSection" style="display: none;">
+                    <div class="analytics-header">
+                        <h3>Analytics Report</h3>
+                        <button class="btn btn-primary" id="refreshAnalyticsBtn">
+                            <i class="fas fa-sync-alt"></i> Refresh Analytics
+                        </button>
+                    </div>
+                    
+                    <!-- Access Levels Analytics -->
+                    <div class="analytics-card">
+                        <h4>Access Levels Distribution</h4>
+                        <div id="accessLevelsChart" class="analytics-chart">
+                            <!-- Chart will be populated here -->
+                        </div>
+                    </div>
+                    
+                    <!-- User Progress Analytics -->
+                    <div class="analytics-card">
+                        <h4>User Progress</h4>
+                        <div class="user-progress-grid">
+                            <div class="progress-category">
+                                <h5>Custodians</h5>
+                                <div class="progress-stats">
+                                    <div class="progress-stat">
+                                        <span class="stat-label">Total Logins:</span>
+                                        <span class="stat-value" id="custodianLogins">0</span>
+                                    </div>
+                                    <div class="progress-stat">
+                                        <span class="stat-label">Total Time Spent:</span>
+                                        <span class="stat-value" id="custodianTimeSpent">0h 0m</span>
+                                    </div>
+                                    <div class="progress-stat">
+                                        <span class="stat-label">Last Accessed:</span>
+                                        <span class="stat-value" id="custodianLastAccess">Never</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="progress-category">
+                                <h5>Admins and Suppliers</h5>
+                                <div class="progress-stats">
+                                    <div class="progress-stat">
+                                        <span class="stat-label">Total Logins:</span>
+                                        <span class="stat-value" id="adminLogins">0</span>
+                                    </div>
+                                    <div class="progress-stat">
+                                        <span class="stat-label">Total Time Spent:</span>
+                                        <span class="stat-value" id="adminTimeSpent">0h 0m</span>
+                                    </div>
+                                    <div class="progress-stat">
+                                        <span class="stat-label">Last Accessed:</span>
+                                        <span class="stat-value" id="adminLastAccess">Never</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Removed Accounts Analytics -->
+                    <div class="analytics-card">
+                        <h4>Removed Accounts</h4>
+                        <div class="removed-accounts-stats">
+                            <div class="removed-stat">
+                                <span class="stat-label">Total Removed:</span>
+                                <span class="stat-value" id="totalRemoved">0</span>
+                            </div>
+                            <div class="removed-stat">
+                                <span class="stat-label">This Month:</span>
+                                <span class="stat-value" id="monthlyRemoved">0</span>
+                            </div>
+                            <div class="removed-stat">
+                                <span class="stat-label">Deactivated Accounts:</span>
+                                <span class="stat-value" id="deactivatedAccounts">0</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+         <!-- Navigation Menu -->
+        <nav class="admin-nav" id="adminNav">
+            <ul>
+                <li class="nav-item active">
+                    <a href="#">
+                        <i class="fas fa-th-large"></i>
+                        <span>DASHBOARD</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="#" id="navUserManagement">
+                        <i class="fas fa-tree"></i>
+                        <span>USER MANAGEMENT</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="#" id="navActivities">
+                        <i class="fas fa-chart-line"></i>
+                        <span>ACTIVITIES</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="#" id="navAnalytics">
+                        <i class="fas fa-tools"></i>
+                        <span>ANALYTICS</span>
+                    </a>
+                </li>
+            </ul>
+            
+            <div class="nav-footer">
+                <div class="user-access">
+                    <h4>Access Level: Administrator</h4>
+                    <p>Full system access</p>
+                </div>
+            </div>
+        </nav>
+
+        <!-- User Detail Modal -->
+        <div class="modal" id="userModal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3>User Details</h3>
+                    <span class="close" id="closeModalBtn">&times;</span>
+                </div>
+                <div class="modal-body">
+                    <div class="user-detail">
+                        <div class="detail-item">
+                            <label>User ID:</label>
+                            <span id="detail-id">-</span>
+                        </div>
+                        <div class="detail-item">
+                            <label>First Name:</label>
+                            <span id="detail-firstname">-</span>
+                        </div>
+                        <div class="detail-item">
+                            <label>Last Name:</label>
+                            <span id="detail-lastname">-</span>
+                        </div>
+                        <div class="detail-item">
+                            <label>Username:</label>
+                            <span id="detail-username">-</span>
+                        </div>
+                        <div class="detail-item">
+                            <label>Email:</label>
+                            <span id="detail-email">-</span>
+                        </div>
+                        <div class="detail-item">
+                            <label>Role:</label>
+                            <span id="detail-role">-</span>
+                        </div>
+                        <div class="detail-item">
+                            <label>Mobile:</label>
+                            <span id="detail-mobile">-</span>
+                        </div>
+                        <div class="detail-item">
+                            <label>Parish:</label>
+                            <span id="detail-parish">-</span>
+                        </div>
+                        <div class="detail-item">
+                            <label>Nursery:</label>
+                            <span id="detail-nursery">-</span>
+                        </div>
+                        <div class="detail-item">
+                            <label>Created At:</label>
+                            <span id="detail-created">-</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button class="btn btn-secondary" id="closeModalBtn2">Close</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Create User Modal -->
+        <div class="modal" id="createUserModal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h3>Create New User</h3>
+                    <span class="close" id="closeCreateModalBtn">&times;</span>
+                </div>
+                <div class="modal-body">
+                    <form id="createUserForm">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="create-firstname">First Name *</label>
+                                <input type="text" id="create-firstname" name="firstname" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="create-lastname">Last Name *</label>
+                                <input type="text" id="create-lastname" name="lastname" required>
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="create-username">Username *</label>
+                                <input type="text" id="create-username" name="username" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="create-email">Email *</label>
+                                <input type="email" id="create-email" name="email" required>
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="create-password">Password *</label>
+                                <input type="password" id="create-password" name="password" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="create-role">Role *</label>
+                                <select id="create-role" name="role" required>
+                                    <option value="">Select Role</option>
+                                    <option value="custodian">Custodian</option>
+                                    <option value="admin">Admin</option>
+                                    <option value="Admin supplier">Admin Supplier</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="create-mobile">Mobile</label>
+                                <input type="tel" id="create-mobile" name="mobile">
+                            </div>
+                            <div class="form-group">
+                                <label for="create-parish">Parish</label>
+                                <input type="text" id="create-parish" name="parish">
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="create-nursery">Nursery</label>
+                            <input type="text" id="create-nursery" name="nursery">
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button class="btn btn-secondary" id="cancelCreateBtn">Cancel</button>
+                    <button class="btn btn-primary" id="submitCreateBtn">Create User</button>
+                </div>
+            </div>
+        </div>
+        <!-- Edit User Modal -->
+<div class="modal" id="editUserModal">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h3>Edit User Profile</h3>
+            <span class="close" id="closeEditModalBtn">&times;</span>
+        </div>
+        <div class="modal-body">
+            <form id="editUserForm">
+                <input type="hidden" id="edit-userid" name="id">
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="edit-firstname">First Name *</label>
+                        <input type="text" id="edit-firstname" name="firstname" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="edit-lastname">Last Name *</label>
+                        <input type="text" id="edit-lastname" name="lastname" required>
+                    </div>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="edit-username">Username *</label>
+                        <input type="text" id="edit-username" name="username" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="edit-email">Email *</label>
+                        <input type="email" id="edit-email" name="email" required>
+                    </div>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="edit-role">Role *</label>
+                        <select id="edit-role" name="role" required>
+                            <option value="">Select Role</option>
+                            <option value="custodian">Custodian</option>
+                            <option value="admin">Admin</option>
+                            <option value="admin supplier">Admin Supplier</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="edit-mobile">Mobile</label>
+                        <input type="tel" id="edit-mobile" name="mobile">
+                    </div>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="edit-parish">Parish</label>
+                        <input type="text" id="edit-parish" name="parish">
+                    </div>
+                    <div class="form-group">
+                        <label for="edit-nursery">Nursery</label>
+                        <input type="text" id="edit-nursery" name="nursery">
+                    </div>
+                </div>
+                
+                <!-- Password Update Section -->
+                <div class="password-section">
+                    <h4>Password Update</h4>
+                    <div class="form-group">
+                        <label for="edit-password">New Password</label>
+                        <input type="password" id="edit-password" name="password" placeholder="Leave blank to keep current password">
+                        <small class="password-hint">Minimum 6 characters</small>
+                    </div>
+                    <div class="form-group">
+                        <label for="edit-confirm-password">Confirm New Password</label>
+                        <input type="password" id="edit-confirm-password" name="confirmPassword" placeholder="Confirm new password">
+                    </div>
+                </div>
+            </form>
+        </div>
+        <div class="modal-footer">
+            <button class="btn btn-secondary" id="cancelEditBtn">Cancel</button>
+            <button class="btn btn-primary" id="submitEditBtn">Update User</button>
+        </div>
+    </div>
+</div>
+    </div>
+
+    <script src="js/AdminDashboard.js"></script>
+</body>
+</html>

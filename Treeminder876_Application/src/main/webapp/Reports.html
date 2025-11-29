@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Reports | TreeMinder876</title>
+
+    <!-- Load external CSS -->
+    <link rel="stylesheet" href="css/Reports.css">
+    <link rel="icon" href="images/favicon.ico">
+</head>
+
+<body>
+<button onclick="downloadReport()">Download PDF</button>
+
+<script>
+function downloadReport() {
+    const ctx = window.location.pathname.split("/")[1];
+    window.location.href = "/" + ctx + "/report-pdf";
+}
+</script>
+
+<div class="container">
+    <h2>📊 System Reports</h2>
+    <p>This report summarizes inventory and deliveries across the system.</p>
+
+    <iframe src="../reports" id="reportsFrame"></iframe>
+</div>
+
+<!-- Load JS -->
+<script src="js/Reports.js"></script>
+
+</body>
+</html>
+

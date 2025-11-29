@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Plant Tracker - TreeMinder876</title>
+    <link rel="stylesheet" href="css/PlantTracker.css">
+    <link rel="icon" href="images/favicon.ico">
+    <link rel="stylesheet" href="css/all.min.css">
+    <script src="js/PlantTracker.js"></script>
+    <script src="" 
+    async="true"
+	defer="defer"
+    ></script>
+    <!-- Load MarkerClusterer from correct CDN -->
+    <script src="js/markerclusterer.min.js"></script>
+</head>
+<body>
+ <!-- Main Container -->
+    <div class="plant-tracker-container">
+        <!-- Left Panel - Trees List -->
+        <div class="left-panel">
+            <div class="panel-header">
+                <h2><i class="fas fa-tree"></i> Trees Planted by Custodians</h2>
+                <div class="stats-overview">
+                    <div class="stat-item">
+                        <span class="stat-number" id="totalTrees">0</span>
+                        <span class="stat-label">Total Trees</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-number" id="totalCustodians">0</span>
+                        <span class="stat-label">Custodians</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Filter Section -->
+            <div class="filter-section">
+                <div class="search-box">
+                    <input type="text" id="searchTrees" placeholder="Search trees...">
+                    <i class="fas fa-search"></i>
+                </div>
+                <select id="custodianFilter">
+                    <option value="">All Custodians</option>
+                </select>
+                <select id="speciesFilter">
+                    <option value="">All Species</option>
+                </select>
+            </div>
+
+            <!-- Trees List -->
+            <div class="trees-list" id="treesList">
+                <!-- Trees will be loaded here dynamically -->
+                <div class="loading">Loading trees data...</div>
+            </div>
+        </div>
+
+        <!-- Right Panel - Map -->
+        <div class="right-panel">
+            <div id="map"></div>
+        </div>
+    </div>
+
+    <!-- Tree Details Modal -->
+    <div id="treeDetailsModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Tree Details</h3>
+                <span class="close" id="closeTreeModal">&times;</span>
+            </div>
+            <div class="modal-body">
+                <div class="tree-image-section">
+                    <img id="modalTreeImage" src="" alt="Tree Image">
+                </div>
+                <div class="tree-info-section">
+                    <h4 id="modalTreeName"></h4>
+                    <div class="info-grid">
+                        <div class="info-item">
+                            <label>Species:</label>
+                            <span id="modalTreeSpecies"></span>
+                        </div>
+                        <div class="info-item">
+                            <label>Category:</label>
+                            <span id="modalTreeCategory"></span>
+                        </div>
+                        <div class="info-item">
+                            <label>Planted By:</label>
+                            <span id="modalTreeCustodian"></span>
+                        </div>
+                        <div class="info-item">
+                            <label>Location:</label>
+                            <span id="modalTreeLocation"></span>
+                        </div>
+                        <div class="info-item">
+                            <label>Description:</label>
+                            <span id="modalTreeDescription"></span>
+                        </div>
+                    </div>
+                </div>
+                <div class="custodian-section">
+                    <h5>Custodian Information</h5>
+                    <div class="custodian-info">
+                        <img id="modalCustodianImage" src="" alt="Custodian" class="custodian-avatar">
+                        <div class="custodian-details">
+                            <div id="modalCustodianName" class="custodian-name"></div>
+                            <div id="modalCustodianContact" class="custodian-contact"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="admin-supplier-footer">
+        <div class="footer-content">
+            <p><strong>TreeMinder876 © 2025 — Reforest Jamaica</strong></p>
+        </div>
+    </footer>
+</body>
+</html>
